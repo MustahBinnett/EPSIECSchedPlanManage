@@ -1,0 +1,13 @@
+{
+  "appId": "app.epsiecschedplanmanage",
+  "appName": "EPSIECSchedPlanManage",
+  "webDir": "www",
+  "backgroundColor": "#1F3864",
+  "android": {
+    "backgroundColor": "#1F3864"
+  },
+  "plugins": {
+    "CapacitorHttp": { "enabled": true },
+    "SystemBars": { "style": "DARK" }
+  }
+}

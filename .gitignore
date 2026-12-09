@@ -1,0 +1,13 @@
+node_modules/
+*.apk
+*.aab
+*.log
+.DS_Store
+.idea/
+# Signing material must never be committed (it lives in ..\EPSIECSchedPlanManage-signing)
+*.jks
+*.keystore
+keystore.properties
+*PASSWORD*
+# Apps Script source is deployed separately and not part of this repo
+Code.gs
