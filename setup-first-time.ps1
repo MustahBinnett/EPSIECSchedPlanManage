@@ -73,8 +73,9 @@ try {
     $gh = Get-Command gh -ErrorAction SilentlyContinue
     if (-not $gh) { Write-Host 'GitHub CLI (gh) is not installed. Claude will finish the GitHub steps another way.' -ForegroundColor Yellow }
     else {
-        & gh auth status 2>&1 | Out-Host
-        if ($LASTEXITCODE -ne 0) { Write-Host 'gh is installed but not signed in. Claude will finish the GitHub steps another way.' -ForegroundColor Yellow }
+        $who = (& gh api user --jq .login 2>$null)
+        Write-Host "GitHub account in use: $who"
+        if ($who -ne 'MustahBinnett') { Write-Host 'gh is installed but not signed in. Claude will finish the GitHub steps another way.' -ForegroundColor Yellow }
         else {
             & gh repo view $Repo 2>$null | Out-Null
             if ($LASTEXITCODE -ne 0) {
