@@ -69,6 +69,7 @@ try {
     Write-Host ((& git log --oneline -1) -join '')
 
     Step 'GitHub'
+    $ErrorActionPreference = 'Continue'
     $gh = Get-Command gh -ErrorAction SilentlyContinue
     if (-not $gh) { Write-Host 'GitHub CLI (gh) is not installed. Claude will finish the GitHub steps another way.' -ForegroundColor Yellow }
     else {
